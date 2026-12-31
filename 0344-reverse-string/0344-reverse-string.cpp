@@ -2,15 +2,17 @@ class Solution {
 public:
     void reverseString(vector<char>& s) 
     {
-        int index;
-        char temp;
+        char *p1;
+        char *p2;
+        int gap = s.size() - 1;
 
         for (int i = 0; i < s.size() / 2; i++)
         {
-            index = s.size() - 1 - i;
-            temp = s[i];
-            s[i] = s[index];
-            s[index] = temp;
+            p1 = &s[i];
+            p2 = &s[i + gap];
+            gap -= 2;
+
+            swap(*p1, *p2);
         }
     }
 };
