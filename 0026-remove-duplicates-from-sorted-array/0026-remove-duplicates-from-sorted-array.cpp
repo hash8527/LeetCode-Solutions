@@ -2,27 +2,15 @@ class Solution {
 public:
     int removeDuplicates(vector<int>& nums) 
     {
-        int index = 0;
-        vector <int> sorted;
-        bool status;
-        int *p1;
+        int index = 1;
+        int *p1 = &nums[0];
 
-        for (int i = 0; i < nums.size(); i++)
+        for (int i = 1; i < nums.size(); i++)
         {
-            status = false;
-            p1 = &nums[i];
-            for (int j = 0; j < sorted.size(); j++)
+            if (nums[i] != *p1)
             {
-                if (sorted[j] == nums[i])
-                {
-                    status = true;
-                }
-            }
-
-            if (status == false)
-            {
+                p1 = &nums[i];
                 nums[index] = *p1;
-                sorted.push_back(*p1);
                 index++;
             }
         }
