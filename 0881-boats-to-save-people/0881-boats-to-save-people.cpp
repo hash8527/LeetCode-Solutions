@@ -6,24 +6,21 @@ public:
         int *left = &people[0];
         int *right = &people[people.size() - 1];
         int count = 0;
+        int p = 0;
 
-        while (left <= right)
+        while (left < right)
         {
             if (*left + *right <= limit)
             {
-                count++;
                 left++;
-                right--;
             }
-            else if (*left + *right > limit)
-            {
-                count++;
-                right--;
-            }
-            else if (left == right)
-            {
-                count++;
-            }
+            right--;
+            count++;
+        }
+
+        if (left == right)
+        {
+            count++;
         }
         return count;
 
